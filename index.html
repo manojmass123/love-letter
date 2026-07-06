@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="A special, interactive apology letter created with love.">
+    <title>For You ❤️</title>
+    <!-- Google Fonts: Great Vibes (Cursive/Handwritten) and Quicksand (Soft, elegant sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for floating hearts and custom tap particles -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Floating Audio Control -->
+    <button id="audio-control" class="audio-btn paused" aria-label="Toggle Background Music">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span class="music-wave-bar bar-1"></span>
+        <span class="music-wave-bar bar-2"></span>
+        <span class="music-wave-bar bar-3"></span>
+    </button>
+
+    <!-- Instruction Helper Overlay (fades out after interaction) -->
+    <div id="instruction-overlay" class="instruction-overlay">
+        <p>Tap the seal to open...</p>
+        <div class="pointer-finger">👆</div>
+    </div>
+
+    <!-- Main Container -->
+    <main id="app">
+        <!-- Envelope Wrapper for Perspective -->
+        <div class="envelope-wrapper">
+            <div id="envelope" class="envelope">
+                <!-- Top Flap of the Envelope -->
+                <div class="flap top-flap"></div>
+                
+                <!-- Left, Right and Bottom visually overlapping flaps -->
+                <div class="flap left-flap"></div>
+                <div class="flap right-flap"></div>
+                <div class="flap bottom-flap"></div>
+                
+                <!-- The Letter Sheet nestled inside -->
+                <div id="letter" class="letter">
+                    <div class="letter-paper">
+                        <div class="letter-header">
+                            <span class="decorative-crown">✨</span>
+                            <h2 class="letter-title">My Love ❤️,</h2>
+                        </div>
+                        
+                        <div class="letter-body">
+                            <p class="typed-text-paragraph">I'm truly sorry for hurting you. I know my words or actions caused you pain, and I regret it from the bottom of my heart.</p>
+                            <p class="typed-text-paragraph">You are the most precious person in my life, and seeing you upset breaks my heart. I never wanted to make you cry or feel unimportant.</p>
+                            <p class="typed-text-paragraph">I can't change what happened, but I promise to learn from my mistake and become a better person for us. Thank you for loving me even when I'm not perfect.</p>
+                            <p class="typed-text-paragraph">Please forgive me and give me one more chance to make things right. I miss your smile, your laughter, and the happiness we share together.</p>
+                            <p class="typed-text-paragraph">No matter what happens, my love for you will never change.</p>
+                        </div>
+                        
+                        <div class="letter-footer">
+                            <p class="signature">Yours always,</p>
+                            <p class="signature-name">Me ❤️</p>
+                            <button id="accept-btn" class="accept-btn">Forgive Me?</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heart Wax Seal (Click target to open envelope) -->
+                <div id="wax-seal" class="wax-seal">
+                    <div class="wax-heart">❤️</div>
+                    <div class="glow-ring"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Final Climax Screen -->
+    <div id="apology-screen" class="apology-screen hidden">
+        <div class="climax-content">
+            <div class="huge-glowing-heart">❤️</div>
+            <h1 class="climax-text">I'm sorry</h1>
+            <p class="climax-subtext">I love you today, tomorrow, and always. ❤️</p>
+            <button id="close-climax-btn" class="close-climax-btn">Back to Letter</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
